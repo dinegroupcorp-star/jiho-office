@@ -93,7 +93,7 @@ async def main():
           const w = r && (r.active || r.installing || r.waiting); if (!w) return null;
           const names = await caches.keys(); return names }""")
         report["caches"] = cache
-        ok("cache version bumped (v2)", bool(cache) and all("jiho-office-v1" != n for n in cache), json.dumps(cache))
+        ok("cache version bumped (v1 아님)", bool(cache) and all("jiho-office-v1" != n for n in cache), json.dumps(cache))
 
         await browser.close()
 
