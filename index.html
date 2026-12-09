@@ -420,8 +420,8 @@
     <!-- ══ 오피스 맵 ══ -->
     <section class="view active" id="view-office" role="tabpanel" aria-label="오피스 맵">
       <div class="brief">
-        <span class="eyebrow">🎀 찌호 브리핑 · <span id="parisTime">08:33</span> 파리</span>
-        <h2>대표님, 파리 출장 중에도<br>4개 파트가 돌아가고 있어요!</h2>
+        <span class="eyebrow">🎀 찌호 브리핑 · <span id="nowTime">20:15</span> KST · 2026.12.09 (수)</span>
+        <h2>대표님, 내일 2차 진출 발표날이에요.<br>오늘 마감은 제가 다 챙겼습니다!</h2>
         <p class="hint">방이나 캐릭터를 눌러 보세요. 파트별 최근 보고를 바로 읽어 드려요.</p>
         <div class="controls">
           <button class="btn-motion" id="motionBtn" aria-pressed="true">
@@ -450,7 +450,7 @@
 
           <!-- 찌호 -->
           <button class="actor actor--jiho" data-room="office" style="left:54%;top:48%" aria-label="찌호 — 지휘실 보고 열기">
-            <span class="bubble">대표님, 오늘 파리 미팅 파이팅!</span>
+            <span class="bubble">대표님, 내일 발표 잘 될 거예요!</span>
             <span class="charwrap">
               <span class="shadow" style="--d:.2s"></span>
               <span class="body" style="--c1:#FFD3E3;--c2:#FF8DB5;--d:.1s">
@@ -512,42 +512,42 @@
         </div>
         <div class="map-foot">
           <span class="how">👆 방을 눌러 보고 받기</span>
-          <span class="stamp">2026.12.01 기준</span>
+          <span class="stamp">2026.12.09 기준</span>
         </div>
       </div>
 
       <div class="section-head">
         <h3>파트별 한 줄 보고</h3>
-        <div class="ticker" id="ticker">🎀 찌호가 메일함을 확인하고 있어요</div>
+        <div class="ticker" id="ticker">🎀 찌호가 내일 발표 결과를 기다리고 있어요</div>
       </div>
       <div class="quicklist" id="quicklist">
         <button class="quick" data-room="office">
           <span class="ava ava--jiho">🎀</span>
-          <span class="qtxt"><b>지휘실 · 찌호 본부</b><span>오늘 파리 일정과 4개 파트 상태 정리 완료</span></span>
-          <span class="st st--live">가동</span>
+          <span class="qtxt"><b>지휘실 · 찌호 본부</b><span>오늘 처리 4건 완료 · 내일 11시 일정 15분 겹침</span></span>
+          <span class="st st--wait">확인</span>
           <span class="arrow">›</span>
         </button>
         <button class="quick" data-room="meeting">
           <span class="ava ava--sales">🤝</span>
-          <span class="qtxt"><b>대회의실 · 영업·제휴</b><span>한경TV 기사 보도 · 소매 3곳 승인 대기</span></span>
-          <span class="st st--wait">확인</span>
+          <span class="qtxt"><b>대회의실 · 영업·제휴</b><span>거래처 5곳 명세표 발송 · 신규 판매사 2건 실사</span></span>
+          <span class="st st--live">가동</span>
           <span class="arrow">›</span>
         </button>
         <button class="quick" data-room="work">
           <span class="ava ava--digital">💻</span>
-          <span class="qtxt"><b>작업실 · 오후 2시·디지털</b><span>owhoo2.com 라이브 · 블로그 2종 매일 발행</span></span>
+          <span class="qtxt"><b>작업실 · 오후 2시·디지털</b><span>매장 318곳 · 점주 센터 개편 · 블로그 각 27편</span></span>
           <span class="st st--live">가동</span>
           <span class="arrow">›</span>
         </button>
         <button class="quick" data-room="lounge">
           <span class="ava ava--finance">🍵</span>
-          <span class="qtxt"><b>라운지 · 지원사업·재무</b><span>모두의 창업 1R 마감 · KDB NextONE 대기</span></span>
+          <span class="qtxt"><b>라운지 · 지원사업·재무</b><span>등기 접수 완료 · 12/10 결과 발표 · KDB 12/18</span></span>
           <span class="st st--soon">예정</span>
           <span class="arrow">›</span>
         </button>
       </div>
 
-      <p class="footer-note">찌호 비서실 v1.0 · 2026-12-01 08:33 (Europe/Paris) 기준<br>모든 보고는 이 기기에서 바로 열리는 오프라인 파일이에요.</p>
+      <p class="footer-note">찌호 비서실 v1.1 · 2026-12-09 20:15 (KST) 기준<br>모든 보고는 이 기기에서 바로 열리는 오프라인 파일이에요.</p>
     </section>
 
     <!-- ══ 회의실 ══ -->
@@ -555,63 +555,50 @@
       <div class="part-hero hero--sales">
         <div class="ph-top"><span class="ph-emoji">🤝</span><span class="st st--live">가동 중</span></div>
         <h2>대회의실 · 영업·제휴</h2>
-        <p>한경TV 기사가 떴고, 소매 3곳은 대표님 확인만 남았어요.</p>
+        <p>오늘 거래처 5곳 명세표를 보냈고, 신규 판매사 2건은 실사까지 끝냈어요.</p>
       </div>
 
       <article class="card">
         <div class="card-head">
-          <span class="ico">📰</span>
-          <div class="tt"><h3>한국경제TV 기사 보도</h3><p class="meta">12/01 · 네이버 뉴스 노출</p></div>
-          <span class="st st--ok">완료</span>
-        </div>
-        <p class="txt">한국경제TV 네이버 뉴스에 <b>다인그룹 최호열 대표</b> 인터뷰 코멘트가 실렸어요. 바텐더 경진대회 트렌드를 짚는 첫 보도라 스레드·링크드인에 링크를 걸어 두면 좋아요.</p>
-        <div class="tagrow"><span class="mini">기사 링크 정리</span><span class="mini">스레드 글감 반영</span></div>
-      </article>
-
-      <article class="card">
-        <div class="card-head">
-          <span class="ico">🎤</span>
-          <div class="tt"><h3>귀국 후 스폰서십 미팅</h3><p class="meta">한경TV 《더 바텐더》</p></div>
-          <span class="st st--soon">준비</span>
-        </div>
-        <p class="txt">귀국하시면 바로 돌 수 있게 <b>제안서 3장 + FJ코리아 1장 요약본</b>을 다듬어 둘게요. 기사 링크를 붙여 신뢰도를 먼저 세우는 순서가 좋아요.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-head">
           <span class="ico">🏪</span>
-          <div class="tt"><h3>비어스택스 소매 3곳</h3><p class="meta">신규 가입 신청 · 승인 전 확인</p></div>
+          <div class="tt"><h3>비어스택스 카탈로그·입점</h3><p class="meta">판매사 138곳 · 구매사 300곳 이상</p></div>
+          <span class="st st--live">가동</span>
+        </div>
+        <p class="txt">주류 판매 신고 사업자만 들어오는 폐쇄형 B2B 카탈로그예요. 프랜차이즈 가맹본사 5곳이 함께 쓰고 있고, 오늘은 <b>신규 수입사 입점 미팅</b>과 <b>신규 판매사 2건 실사</b>(싱글몰트 위스키 수입사 · 수산가공식품 도매)를 마쳤습니다.</p>
+        <div class="tagrow"><span class="mini">업체 실체·업종 확인 완료</span><span class="mini">승인은 대표님 판단</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="ico">🍾</span>
+          <div class="tt"><h3>플뢰르 앤티크 · 아시아 총판</h3><p class="meta">1차 시드 550병 · 가격만 남았어요</p></div>
           <span class="st st--wait">확인</span>
         </div>
-        <div class="rowlist">
-          <div class="row"><span class="dotst ok"></span><div class="rn"><b>(주)메인텔레콤</b><span>대표 이진우 · 직원 46명 · 매출 약 385억</span></div></div>
-          <div class="row"><span class="dotst ok"></span><div class="rn"><b>디테일 바 (DeTAIL BAR)</b><span>수원 행궁동 · 구본규 대표</span></div></div>
-          <div class="row"><span class="dotst wait"></span><div class="rn"><b>(주)인벡스아이앤씨</b><span>압구정 마크레인 커피 · 김윤찬 대표</span></div></div>
-        </div>
-        <p class="txt">업체 정보 확인은 마쳤고, <b>대표님 승인</b>만 남았어요. 말씀하신 대로 승인은 대표님 판단으로 두고 서류만 정리해 뒀습니다.</p>
+        <p class="txt">아시아 총판이 확정됐고, 신념은 <b>‘마시는 향수 — 잔이 비워져도 자리는 남습니다’</b>, 패키지는 <b>매트 블랙 우드 기본 + 딥 버건디 가죽 VIP</b>로 정했습니다. 남은 건 <b>최종 수입원가 확인</b>이고, 그 숫자가 오면 가격표를 바로 닫습니다.</p>
+        <div class="tagrow"><span class="mini">신념 확정</span><span class="mini">패키지 2종 확정</span><span class="mini">2차 발주 1월 말</span></div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <span class="ico">✈️</span>
-          <div class="tt"><h3>파리 수출 협의</h3><p class="meta">오늘 09:30 ~ 18:00</p></div>
-          <span class="st st--live">진행</span>
+          <span class="ico">📺</span>
+          <div class="tt"><h3>한경TV 《더 바텐더》</h3><p class="meta">기사 게재 완료 · 후속 협의</p></div>
+          <span class="st st--soon">진행</span>
         </div>
-        <p class="txt">한국 수입 파트너와 <b>종일 수출 협의 미팅</b>이에요. 저녁 20:00에는 Pedra Alta Bastille로 일정이 잡혀 있습니다.</p>
+        <p class="txt">한국경제TV 기사에 <b>다인그룹 최호열 대표</b> 코멘트가 실렸어요. 지금은 <b>MOU 문안·계약서 대조</b>와 스폰서십 미팅 준비 단계입니다. 비어스택스가 접수·공지·발주를 맡는 구조는 그대로 가져갑니다.</p>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <span class="ico">🍷</span>
-          <div class="tt"><h3>주류박람회 후속</h3><p class="meta">서울국제주류&amp;와인박람회</p></div>
-          <span class="st st--live">회신 감시</span>
+          <span class="ico">📦</span>
+          <div class="tt"><h3>오늘의 거래처 응대</h3><p class="meta">리조트 4개 지점 · 호텔 1곳</p></div>
+          <span class="st st--ok">완료</span>
         </div>
-        <p class="txt">참가사 341개사 중 1차 타깃 53개사를 추려 <b>21개사에 제안 메일</b>을 보냈어요. 회신 오는 대로 추려서 보고드릴게요.</p>
+        <p class="txt">대형 리조트 4개 지점과 호텔 1곳에 <b>거래명세표</b>를 보내고, <b>라무네 사와 입고·한정입고 안내</b>(5박스 권장)도 함께 전했습니다. 재발주 요청 1건은 납품일 확인 뒤 마무리합니다.</p>
       </article>
 
       <div class="quote">
         <span class="qava">🎀</span>
-        <p>대표님, 회의실은 제가 계속 돌리고 있어요. 미팅에서 돌아오시면 결정할 것만 딱 모아 두겠습니다.</p>
+        <p>대표님, 회의실은 제가 계속 돌리고 있어요. 승인만 주시면 바로 다음 단계로 넘어갑니다.</p>
       </div>
     </section>
 
@@ -620,40 +607,58 @@
       <div class="part-hero hero--digital">
         <div class="ph-top"><span class="ph-emoji">💻</span><span class="st st--live">가동 중</span></div>
         <h2>작업실 · 오후 2시·디지털</h2>
-        <p>owhoo2.com 라이브, 블로그 2종도 매일 돌아가요.</p>
+        <p>오후 2시가 318곳·27개 상권으로 커졌고, 이제 점주가 직접 고칠 수 있어요.</p>
       </div>
 
       <article class="card">
         <div class="card-head">
           <span class="ico">🗺️</span>
-          <div class="tt"><h3>오후 2시 · owhoo2.com 라이브</h3><p class="meta">HTTPS 적용 · 3스텝 튜토리얼</p></div>
+          <div class="tt"><h3>오후 2시 · owhoo2.com 라이브</h3><p class="meta">전국 318곳 · 27개 상권</p></div>
           <span class="st st--live">가동</span>
         </div>
-        <p class="txt">첫 방문에 딱 한 번 <b>3스텝 스포트라이트 가이드</b>가 뜨고, 상단 <b>?</b> 버튼으로 언제든 다시 볼 수 있어요. <b>KO·EN·JA·ZH</b> 4개 국어 전환도 같이 됩니다.</p>
-        <div class="tagrow"><span class="mini">1 · 지역·내 주변</span><span class="mini">2 · 매장 핀·목록</span><span class="mini">3 · 낮술패스 혜택</span></div>
+        <p class="txt">카카오 지도 기반으로 <b>318곳</b>을 서비스하고, 그중 <b>261곳이 브레이크 없이</b> 이어가요. 최근 역세권 4차 확장과 점주 요청 등록으로 하루에 5곳이 늘었습니다. 카카오·구글 로그인, 4개 국어, 가이드도 그대로 돌아갑니다.</p>
+        <div class="tagrow"><span class="mini">성수 44</span><span class="mini">마포 47</span><span class="mini">을지로 38</span><span class="mini">강남·잠실 22</span><span class="mini">용산·종로 20</span></div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <span class="ico">📍</span>
-          <div class="tt"><h3>전국 204곳 · 17개 권역</h3><p class="meta">카카오 지도 · 낮술 영업 182곳</p></div>
+          <span class="ico">🔐</span>
+          <div class="tt"><h3>점주 센터 개편</h3><p class="meta">로그인 + 매장 소유 확인</p></div>
           <span class="st st--ok">완료</span>
         </div>
-        <p class="txt">지도는 카카오 지도로 확정, 권역 칩은 가로 스크롤로 정리했어요. 파일럿 5곳 1차 제휴 확인도 이어서 돌고 있습니다.</p>
-        <div class="tagrow"><span class="mini">그린룸 성수</span><span class="mini">돌담 을지로</span><span class="mini">풍월 연남</span><span class="mini">낮달 합정</span><span class="mini">꿈결 성수</span></div>
+        <p class="txt">점주가 <b>카카오·구글 로그인</b>으로 들어와 사업자등록증으로 <b>매장 소유를 확인</b>하면, <b>사진과 요일별 영업시간을 직접 고칠 수</b> 있게 바꿨어요. 상권 착지 페이지 43곳과 낮술패스 PIN도 함께 붙였습니다.</p>
+        <div class="tagrow"><span class="mini">점주 안내 PDF</span><span class="mini">소유 확인</span><span class="mini">사진·영업시간 수정</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="ico">🎁</span>
+          <div class="tt"><h3>다음 업데이트 두 가지</h3><p class="meta">초대 혜택 · 토스 미니앱</p></div>
+          <span class="st st--soon">준비</span>
+        </div>
+        <p class="txt">친구 초대 혜택은 <b>A안(가입 즉시 쿠폰)</b> · <b>B안(방문 인증 후 지급)</b> · <b>C안(하이브리드, 추천)</b>까지 정리해 두고 대표님 선택을 기다리고 있어요. <b>12/15</b>에는 토스 미니앱 경량 빌드를 시작합니다.</p>
       </article>
 
       <article class="card">
         <div class="card-head">
           <span class="ico">✍️</span>
-          <div class="tt"><h3>애드센스 블로그 2종</h3><p class="meta">매일 1편씩 · 발행 중</p></div>
+          <div class="tt"><h3>애드센스 블로그 2종</h3><p class="meta">각 27편 · 합 54편</p></div>
           <span class="st st--live">발행</span>
         </div>
-        <p class="txt">티스토리 <b>bizguide-kr.tistory.com</b>과 구글 블로거 <b>beerstacks.blogspot.com</b>에 고조회수 키워드 글이 매일 나가고 있어요. 승인 상태도 계속 보고 있습니다.</p>
+        <p class="txt">티스토리 <b>bizguide-kr.tistory.com</b>과 구글 블로거 <b>beerstacks.blogspot.com</b>에 매일 10:30 한 편씩 나가고 있어요. 블로거는 반려 사유를 고쳐 <b>12/20 전후 재검토</b>를 올릴 예정입니다.</p>
         <div class="rowlist">
-          <div class="row"><span class="dotst ok"></span><div class="rn"><b>2026년 귀속 연말정산, 12월에 끝내야 할 일 5가지</b><span>bizguide-kr.tistory.com/21</span></div></div>
-          <div class="row"><span class="dotst ok"></span><div class="rn"><b>연말 샴페인 안주 페어링, 12월 모임에서 실패하지 않는 선택법</b><span>beerstacks.blogspot.com/2026/11/12-champagne-food-pairing</span></div></div>
+          <div class="row"><span class="dotst ok"></span><div class="rn"><b>소상공인 경영안정 바우처·고용보험료 지원</b><span>bizguide-kr.tistory.com</span></div></div>
+          <div class="row"><span class="dotst ok"></span><div class="rn"><b>샴페인 블랑 드 블랑 vs 블랑 드 누아</b><span>beerstacks.blogspot.com</span></div></div>
         </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="ico">🌐</span>
+          <div class="tt"><h3>채널</h3><p class="meta">인물정보 · 스레드 · X</p></div>
+          <span class="st st--live">운영</span>
+        </div>
+        <p class="txt">네이버 인물정보에 <b>‘최호열(기업인)’</b>이 공개 등재됐어요. 스레드와 X 영문 채널도 정기 운영 중이고, 오후 2시·플뢰르 앤티크 글감은 계속 쌓고 있습니다.</p>
       </article>
 
       <div class="quote">
@@ -673,34 +678,35 @@
       <div class="partline">
         <div class="pl-head"><span class="pico" style="background:#FFE6EE">🎀</span><b>지휘실 · 찌호 본부</b><span class="st st--live">가동</span></div>
         <div class="pl-body">
-          <div><i>●</i><span>오늘 파리 일정·메일·정산 취합 완료</span></div>
-          <div><i>●</i><span>대표님 확인 3건 정리해 둠</span></div>
+          <div><i>✓</i><span>오늘 처리 4건 완료 (미팅·명세표·실사·견적)</span></div>
+          <div><i>!</i><span>내일 11:00 미팅이 병원 진료와 15분 겹침</span></div>
+          <div><i>●</i><span>내일 2차 진출 결과 발표 대기</span></div>
         </div>
       </div>
 
       <div class="partline">
         <div class="pl-head"><span class="pico" style="background:#FFF0E0">🤝</span><b>영업·제휴</b><span class="st st--live">가동</span></div>
         <div class="pl-body">
-          <div><i>✓</i><span>한국경제TV 기사 보도 완료</span></div>
-          <div><i>!</i><span>비어스택스 소매 3곳 승인 대기</span></div>
-          <div><i>●</i><span>박람회 21개사 회신 감시</span></div>
+          <div><i>✓</i><span>거래처 5곳 거래명세표·재입고 안내 발송</span></div>
+          <div><i>✓</i><span>신규 수입사 입점 미팅 완료</span></div>
+          <div><i>!</i><span>신규 판매사 2건 승인 대기 (실사 완료)</span></div>
         </div>
       </div>
 
       <div class="partline">
         <div class="pl-head"><span class="pico" style="background:#E7F4FF">💻</span><b>오후 2시·디지털</b><span class="st st--live">가동</span></div>
         <div class="pl-body">
-          <div><i>✓</i><span>owhoo2.com HTTPS·3스텝 가이드 라이브</span></div>
-          <div><i>●</i><span>파일럿 5곳 1차 제휴 확인 중</span></div>
-          <div><i>✓</i><span>애드센스 블로그 2종 매일 발행</span></div>
+          <div><i>✓</i><span>매장 318곳·27개 상권 라이브</span></div>
+          <div><i>✓</i><span>점주 센터 개편 (소유 확인·사진·영업시간)</span></div>
+          <div><i>●</i><span>애드센스 블로그 2종 각 27편 · 매일 발행</span></div>
         </div>
       </div>
 
       <div class="partline">
         <div class="pl-head"><span class="pico" style="background:#E4F7EC">🍵</span><b>지원사업·재무</b><span class="st st--soon">예정</span></div>
         <div class="pl-body">
-          <div><i>✓</i><span>모두의 창업 1R 제출·설문 완료</span></div>
-          <div><i>!</i><span>풀만 이스트폴 11월 세금계산서 확인</span></div>
+          <div><i>✓</i><span>모두의 창업 1R 증빙 v4·설문 완료</span></div>
+          <div><i>✓</i><span>본점이전 등기 접수 완료</span></div>
           <div><i>○</i><span>KDB NextONE 14기 · 12/18 마감</span></div>
         </div>
       </div>
@@ -708,20 +714,21 @@
       <div class="need">
         <h3><span class="hdot"></span>대표님 결정이 필요한 3건</h3>
         <ol>
-          <li><b>내일(12/2) 09:00 일정 겹침</b> — 샹파뉴 방문(09:00~18:30)과 오토브레인 미팅(한국 17:00) 중 어느 쪽을 옮길까요?</li>
-          <li><b>비어스택스 소매 3곳 승인</b> — 메인텔레콤 · 디테일 바 · 인벡스아이앤씨, 업체 확인은 끝났습니다.</li>
-          <li><b>KDB NextONE 14기</b> — 12/18 마감, IBK창공 결과 본 뒤 이어서 준비할까요?</li>
+          <li><b>내일(12/10) 11:00 미팅</b> — 10:15~11:15 병원 진료와 15분 겹칩니다. 병원 후 11시 20분 도착 양해를 구할까요, 11시 30분으로 조정을 요청할까요?</li>
+          <li><b>오후 2시 초대 혜택</b> — A 가입 즉시 쿠폰 / B 방문 인증 후 지급 / C 하이브리드(추천). 혜택 부담은 매장 쿠폰으로 갈지 우리가 부담할지도 함께 정해 주세요.</li>
+          <li><b>신규 판매사 2건 승인</b> — 싱글몰트 위스키 수입사 · 수산가공식품 도매, 업체 실체와 업종 확인은 끝났습니다.</li>
         </ol>
       </div>
 
       <div class="week">
         <h3><span class="hdot hdot--blue"></span>이번 주 핵심 일정</h3>
-        <div class="wrow"><span class="wd">12/01 화</span><span class="wc"><b>09:30~18:00</b> 한국 수입 파트너 수출 협의 · <b>20:00</b> Pedra Alta Bastille</span></div>
-        <div class="wrow"><span class="wd">12/02 수</span><span class="wc"><b>09:00~18:30</b> 샹파뉴 방문 (오토브레인 미팅과 겹침 — 조율 필요)</span></div>
+        <div class="wrow"><span class="wd">12/10 목</span><span class="wc"><b>10:15</b> 병원 진료 · <b>11:00</b> 오후 2시 미팅(겹침) · <b>모두의 창업 2차 진출 결과 발표</b></span></div>
+        <div class="wrow"><span class="wd">12/11 금</span><span class="wc"><b>10:30</b> 현장 미팅(익선동) · 블로그 다인 소식 발행</span></div>
+        <div class="wrow"><span class="wd">12/15 화</span><span class="wc"><b>디노랩 서울 8기 결과</b> · 토스 미니앱 빌드 착수</span></div>
         <div class="wrow"><span class="wd">12/18 목</span><span class="wc"><b>KDB NextONE 14기</b> 지원 마감</span></div>
       </div>
 
-      <p class="footer-note">현황은 2026-12-01 08:33 파리 시각 기준이에요.<br>결정해 주시면 제가 바로 다음 단계로 움직일게요.</p>
+      <p class="footer-note">현황은 2026-12-09 20:15 KST 기준이에요.<br>결정해 주시면 제가 바로 다음 단계로 움직일게요.</p>
     </section>
 
     <!-- ══ 메모 ══ -->
@@ -732,7 +739,7 @@
       </div>
 
       <div class="memo-form">
-        <textarea id="memoInput" placeholder="예) 귀국 후 FJ코리아 미팅 잡기 / 디테일 바 승인은 금요일에" maxlength="500"></textarea>
+        <textarea id="memoInput" placeholder="예) 내일 미팅 11시 30분으로 조정 / 판매사 2건 승인 / 초대 혜택은 C안" maxlength="500"></textarea>
         <div class="memo-actions">
           <span class="cnt" id="memoCnt">0 / 500</span>
           <button class="btn-save" id="memoSave">메모 저장</button>
@@ -770,50 +777,55 @@
   const ROOMS = {
     office: {
       name:"지휘실", sub:"찌호 · 본부", emoji:"🎀", ava:"ava--jiho",
-      title:"대표님, 오늘 파리 미팅 파이팅!",
-      speech:"파리에서 눈 뜨자마자 4개 파트 상태 싹 모아 왔어요. 대표님은 오늘 미팅에만 집중하세요!",
+      title:"대표님, 내일 발표 잘 될 거예요",
+      speech:"오늘 처리할 일 4건은 다 끝냈고, 내일 일정에서 겹치는 것 하나만 짚어 뒀어요.",
       items:[
-        {st:"live", label:"오늘 일정", title:"파리 수출 협의 미팅", text:"<b>09:30~18:00</b> 한국 수입 파트너와 종일 수출 협의, <b>20:00</b> Pedra Alta Bastille 저녁 식사예요."},
-        {st:"ok", label:"완료", title:"4개 파트 정상 가동", text:"영업·제휴, 오후 2시·디지털, 지원사업·재무 모두 라이브로 돌아가고 있어요."},
-        {st:"wait", label:"확인", title:"대표님 결정 3건", text:"내일 12/2 09:00 일정 겹침 · 비어스택스 소매 3곳 승인 · KDB NextONE 준비 여부예요."},
-        {st:"soon", label:"대기", title:"귀국 후 첫 미팅", text:"스폰서십 제안서 3장과 FJ코리아 1장 요약본을 미리 다듬어 두겠습니다."}
+        {st:"ok", label:"완료", title:"오늘 처리 4건", text:"<b>신규 수입사 입점 미팅</b>, <b>거래처 5곳 거래명세표·재입고 안내</b>, <b>신규 판매사 2건 실사</b>, <b>인바운드 견적 응대</b>까지 마쳤어요."},
+        {st:"ok", label:"완료", title:"본점이전 등기 접수", text:"오늘 오전 등기소 접수가 끝났어요. 다음은 홈택스 정정신고 → 통신판매업 변경 → 웹·PG·ERP 등록지 변경 순서입니다."},
+        {st:"wait", label:"확인", title:"내일 11:00 미팅 15분 겹침", text:"<b>10:15~11:15 병원 진료</b>와 <b>11:00~12:00 미팅</b>이 겹칩니다. 병원 후 11시 20분 도착 양해를 구할지, 11시 30분 조정을 요청할지 정해 주세요."},
+        {st:"soon", label:"대기", title:"내일 2차 진출 결과", text:"<b>12/10</b> 모두의 창업 2차 진출 결과가 나옵니다. 12팀 중 3팀이라 결과 메일을 계속 보고 있어요."}
       ],
-      note:"대표님은 미팅에만 집중하세요. 나머지는 제가 보고 있어요 🎀"
+      note:"대표님은 내일 발표와 병원에만 집중하세요. 나머지는 제가 보고 있어요 🎀"
     },
     meeting: {
       name:"대회의실", sub:"영업·제휴 파트", emoji:"🤝", ava:"ava--sales",
-      title:"한경TV 기사 떴고, 소매 3곳은 승인만 남았어요",
-      speech:"기사 링크 걸어 두면 신뢰가 확 살아요. 소매 3곳은 업체 확인 끝났으니 대표님만 눌러 주시면 됩니다.",
+      title:"거래처 5곳 명세표 보냈고, 신규 판매사 2건 실사 끝냈어요",
+      speech:"오늘 영업은 현금이 도는 일부터 챙겼어요. 명세표·재입고 안내 먼저, 승인은 대표님 몫으로 남겼습니다.",
       items:[
-        {st:"ok", label:"완료", title:"한국경제TV 보도", text:"네이버 뉴스에 <b>다인그룹 최호열 대표</b> 인터뷰 코멘트가 실렸어요. 바텐더 경진대회 트렌드 첫 보도입니다."},
-        {st:"soon", label:"준비", title:"귀국 후 스폰서십 미팅", text:"제안서 3장 + FJ코리아 1장 요약본을 귀국 전에 다듬어 두겠습니다."},
-        {st:"wait", label:"확인", title:"비어스택스 소매 3곳", text:"<b>(주)메인텔레콤</b> · <b>디테일 바(수원 행궁동)</b> · <b>(주)인벡스아이앤씨(마크레인 커피)</b> — 업체 정보 확인 완료, 승인 대기입니다."},
-        {st:"live", label:"진행", title:"파리 수출 협의", text:"오늘 <b>09:30~18:00</b> 한국 수입 파트너와 종일 미팅이에요."},
-        {st:"live", label:"감시", title:"주류박람회 후속", text:"참가사 341개사 중 타깃 53개사를 추려 <b>21개사에 제안 메일</b>을 보냈고, 회신을 보고 있어요."}
+        {st:"live", label:"가동", title:"비어스택스 카탈로그", text:"판매사 <b>138곳</b>, 구매사 <b>300곳 이상</b>, 프랜차이즈 가맹본사 <b>5곳</b>이 함께 쓰고 있어요."},
+        {st:"ok", label:"완료", title:"신규 수입사 입점 미팅", text:"신규 수입사와 비어스택스 입점 미팅을 마쳤습니다. 다음 단계는 취급 품목과 공급 조건 정리예요."},
+        {st:"wait", label:"확인", title:"신규 판매사 2건 승인", text:"<b>싱글몰트 위스키 수입사</b>와 <b>수산가공식품 도매</b> 판매사 신청 — 대표·사업자·소재·업종 확인 완료, 승인만 남았습니다."},
+        {st:"wait", label:"확인", title:"플뢰르 앤티크 가격", text:"아시아 총판·신념·패키지 2종은 확정, 1차 시드 <b>550병</b>입니다. <b>최종 수입원가</b>가 오면 가격표를 닫습니다."},
+        {st:"soon", label:"진행", title:"한경TV 《더 바텐더》", text:"기사 게재 완료. MOU 문안·계약서 대조와 스폰서십 미팅 준비를 이어갑니다."},
+        {st:"ok", label:"완료", title:"거래처 5곳 응대", text:"대형 리조트 4개 지점·호텔 1곳에 거래명세표를 보내고, <b>라무네 사와 입고·한정입고</b>(5박스 권장) 안내도 함께 전했어요."}
       ],
-      note:"대표님이 미팅에서 돌아오시면 결정할 것만 모아 두겠습니다."
+      note:"승인만 주시면 입점 안내와 첫 발주까지 제가 붙여서 돌리겠습니다."
     },
     work: {
       name:"작업실", sub:"오후 2시·디지털 파트", emoji:"💻", ava:"ava--digital",
-      title:"owhoo2.com 라이브, 블로그 2종도 매일 돌아가요",
-      speech:"오후 2시는 이제 링크만 보내면 바로 쓸 수 있어요. 첫 방문 3스텝 가이드까지 붙였습니다.",
+      title:"오후 2시 318곳, 점주가 직접 고칠 수 있게 됐어요",
+      speech:"매장은 318곳·27개 상권으로 늘었고, 점주 센터와 상권 페이지까지 붙였습니다.",
       items:[
-        {st:"live", label:"가동", title:"owhoo2.com 라이브", text:"HTTPS 적용 완료. 첫 방문 <b>3스텝 튜토리얼</b> + <b>?</b> 다시보기, <b>KO·EN·JA·ZH</b> 4개 국어 지원입니다."},
-        {st:"ok", label:"완료", title:"전국 204곳 · 17개 권역", text:"카카오 지도 기반, 오후 2시 영업 매장 182곳이에요."},
-        {st:"live", label:"가동", title:"파일럿 5곳 1차 확인", text:"그린룸 성수 · 돌담 을지로 · 풍월 연남 · 낮달 합정 · 꿈결 성수점에 제안서를 들고 접촉 중이에요."},
-        {st:"live", label:"발행", title:"애드센스 블로그 2종", text:"<b>bizguide-kr.tistory.com</b> · <b>beerstacks.blogspot.com</b>에 매일 1편씩 발행하고, 승인 상태도 모니터링 중이에요."}
+        {st:"live", label:"가동", title:"오후 2시 라이브", text:"전국 <b>318곳</b>·<b>27개 상권</b>, 그중 <b>261곳이 브레이크 없이</b> 이어가요. 카카오 지도·4개 국어·가이드 모두 정상입니다."},
+        {st:"ok", label:"완료", title:"점주 센터 개편", text:"카카오·구글 로그인 + 사업자등록증 <b>매장 소유 확인</b>으로 사진과 요일별 영업시간을 점주가 직접 수정할 수 있어요."},
+        {st:"ok", label:"완료", title:"상권 착지 페이지·낮술패스", text:"상권별 착지 페이지 <b>43곳</b>과 낮술패스 PIN을 붙였습니다."},
+        {st:"soon", label:"준비", title:"초대 혜택 3안", text:"A 가입 즉시 쿠폰 · B 방문 인증 후 지급 · <b>C 하이브리드(추천)</b>까지 정리해 두고 대표님 선택을 기다려요."},
+        {st:"soon", label:"예정", title:"토스 미니앱", text:"<b>12/15</b> 경량 빌드를 시작합니다."},
+        {st:"live", label:"발행", title:"애드센스 블로그 2종", text:"티스토리·블로거 각 <b>27편</b>(합 54편), 매일 10:30 자동 발행. 블로거는 <b>12/20 전후 재검토</b>를 올립니다."}
       ],
       note:"대표님은 오후 2시 링크만 열어 보세요. 나머지는 제가 조용히 계속 돌립니다."
     },
     lounge: {
       name:"라운지", sub:"지원사업·재무 파트", emoji:"🍵", ava:"ava--finance",
-      title:"1R 마감 완료! 이제 KDB NextONE만 남았어요",
-      speech:"모두의 창업 1R는 새벽에 ZIP까지 올려서 끝냈어요. 이제 12/18 마감만 달력에 세워 두면 됩니다.",
+      title:"등기 접수 완료! 이제 사업자등록 정정으로 넘어갑니다",
+      speech:"본점이전 등기가 오늘 접수됐어요. 이제 사업자등록·통신판매업·웹 등록지를 순서대로 바꿉니다.",
       items:[
-        {st:"ok", label:"완료", title:"모두의 창업 1R", text:"활동보고서·사업계획서·증빙 ZIP 제출 완료, 지원자 설문(22문항)도 제출 완료했어요."},
-        {st:"soon", label:"예정", title:"KDB NextONE 14기", text:"<b>12/18 마감</b>이에요. IBK창공 결과 본 뒤 이어서 준비할지 정하시면 됩니다."},
-        {st:"wait", label:"확인", title:"풀만 이스트폴 11월 마감·발주", text:"세금계산서 <b>1,147,600원 + 부가세 114,760원 = 1,262,360원</b>(11/30자, 종사업장 0108). 한국 입고 <b>48캔</b>도 확인 부탁드려요."},
-        {st:"wait", label:"확인", title:"11월 정산 3건", text:"쏠비치·델피노·비발디 세금계산서 발행분이 한국 쪽에 잘 전달됐는지 봐 주세요."}
+        {st:"ok", label:"완료", title:"모두의 창업 1R", text:"제출본·건별 증빙 v4 재업로드와 멘토링 만족도 설문까지 끝냈습니다. <b>12/10</b> 결과 발표는 12팀 중 3팀이에요."},
+        {st:"soon", label:"예정", title:"KDB NextONE 14기", text:"<b>12/18 18:00 마감</b>입니다. 249품목 매핑상 주류 도매가 아니라 <b>B2B 발주·물류·정산 데이터 플랫폼</b> 축으로 씁니다."},
+        {st:"soon", label:"대기", title:"디노랩 서울 8기", text:"<b>12/15</b> 결과 발표를 기다리고 있어요."},
+        {st:"ok", label:"정리", title:"5극3특 성장엔진", text:"수도권은 지원 권역이 아니고 2개사 컨소시엄·제조 분야라 우리와 맞지 않아요. <b>12/21 본공고</b> 때 강원권 천연물 컨소시엄에 판로로 낄 여지만 한 번 봅니다."},
+        {st:"ok", label:"완료", title:"부천 본점 이전", text:"임대차·주류면허 2건 이전신고, 지방세 납부, <b>본점이전 등기 접수</b>까지 끝냈습니다."},
+        {st:"live", label:"가동", title:"세무·결산", text:"11월 세금계산서 마감과 12월 발주·정산 모니터링이 돌아가고 있어요."}
       ],
       note:"숫자는 제가 계속 맞춰 볼게요. 대표님은 승인만 해 주세요."
     }
@@ -913,24 +925,24 @@
     }
   });
 
-  /* ── Paris clock ──────────────────────── */
-  const timeEl = $("#parisTime");
+  /* ── 지금 시각(KST) ───────────────────── */
+  const timeEl = $("#nowTime");
   function tick(){
     try {
       timeEl.textContent = new Intl.DateTimeFormat("ko-KR", {
-        timeZone:"Europe/Paris", hour:"2-digit", minute:"2-digit", hour12:false
+        timeZone:"Asia/Seoul", hour:"2-digit", minute:"2-digit", hour12:false
       }).format(new Date());
-    } catch(e){ timeEl.textContent = "08:33"; }
+    } catch(e){ timeEl.textContent = "20:15"; }
   }
   tick();
   setInterval(tick, 20000);
 
   /* ── ticker ───────────────────────────── */
   const lines = [
-    "🎀 찌호가 메일함을 확인하고 있어요",
-    "🤝 영업 파트가 기사 링크를 정리 중이에요",
-    "💻 3스텝 튜토리얼 오류를 점검하고 있어요",
-    "🍵 풀만 세금계산서 금액을 맞춰 보고 있어요"
+    "🎀 찌호가 내일 발표 결과를 기다리고 있어요",
+    "🤝 신규 판매사 2건 실사를 마쳤어요",
+    "💻 오후 2시 매장 318곳을 지키고 있어요",
+    "🍵 등기 접수 완료 — 다음은 사업자등록 정정이에요"
   ];
   let li = 0;
   const tickerEl = $("#ticker");
@@ -1022,10 +1034,20 @@
 })();
 </script>
 <script>
-  /* 홈 화면 앱(standalone) + 오프라인 캐시 */
+  /* 홈 화면 앱(standalone) + 오프라인 캐시
+     새 버전이 설치되면 한 번만 새로고침해 최신 화면을 바로 보여 준다. */
   if ("serviceWorker" in navigator && location.protocol === "https:") {
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("./sw.js", {scope: "./"}).catch(function(){});
+      navigator.serviceWorker.register("./sw.js", {scope: "./"}).then(function(reg){
+        reg.update().catch(function(){});
+      }).catch(function(){});
     });
   }
 </script>

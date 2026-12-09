@@ -38,10 +38,20 @@ assert html.count("</head>") == 1
 html = html.replace("</head>", HEAD_ADD + "</head>")
 
 SW_REG = """<script>
-  /* 홈 화면 앱(standalone) + 오프라인 캐시 */
+  /* 홈 화면 앱(standalone) + 오프라인 캐시
+     새 버전이 설치되면 한 번만 새로고침해 최신 화면을 바로 보여 준다. */
   if ("serviceWorker" in navigator && location.protocol === "https:") {
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("./sw.js", {scope: "./"}).catch(function(){});
+      navigator.serviceWorker.register("./sw.js", {scope: "./"}).then(function(reg){
+        reg.update().catch(function(){});
+      }).catch(function(){});
     });
   }
 </script>

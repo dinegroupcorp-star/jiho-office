@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""배포판 로컬 검수: 정적 서버로 열어 맵/시트/매니페스트/아이콘/콘솔 확인."""
+"""배포판 로컬 검수: 이 저장소를 정적 서버로 열어 맵/시트/매니페스트/아이콘/콘솔을 확인한다.
+
+사용법: python3 tools/local_check.py
+"""
 import asyncio
 import json
 import os
@@ -11,13 +14,14 @@ import urllib.request
 
 from playwright.async_api import async_playwright
 
-ROOT = pathlib.Path("/workspace")
-DEPLOY = ROOT / "downloads/jiho-office-deploy"
+BASE_DIR = pathlib.Path(__file__).resolve().parents[1]
+OUT = BASE_DIR / "tools" / "preview"
 PORT = 8899
 BASE = f"http://127.0.0.1:{PORT}/"
-CHROME = "/workspace/.cache/pw/chrome-headless-shell-linux64/chrome-headless-shell"
+CHROME = os.environ.get("PW_CHROME") or None
 ENV = dict(os.environ)
-ENV["LD_LIBRARY_PATH"] = "/workspace/libpkgs/usr/lib/x86_64-linux-gnu:/workspace/libpkgs/lib/x86_64-linux-gnu"
+if pathlib.Path("/workspace/libpkgs/usr/lib/x86_64-linux-gnu").exists():
+    ENV["LD_LIBRARY_PATH"] = "/workspace/libpkgs/usr/lib/x86_64-linux-gnu:/workspace/libpkgs/lib/x86_64-linux-gnu"
 
 
 def http_status(url):
@@ -29,9 +33,10 @@ def http_status(url):
 
 
 async def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     srv = subprocess.Popen(
         [sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"],
-        cwd=str(DEPLOY), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cwd=str(BASE_DIR), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     time.sleep(1.2)
     report = {"checks": [], "console": [], "http": {}}
@@ -49,17 +54,20 @@ async def main():
         ok("manifest fields", all(k in man for k in ["name", "short_name", "start_url", "display", "background_color", "theme_color", "icons"]), json.dumps({k: man.get(k) for k in ["name", "short_name", "start_url", "display", "background_color", "theme_color"]}, ensure_ascii=False))
         ok("manifest icons 2종+", len(man.get("icons", [])) >= 2, str([i["sizes"] for i in man.get("icons", [])]))
 
+        sw_src = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
+        ok("sw cache bumped (>v1)", "jiho-office-v1" not in sw_src, sw_src.splitlines()[1] if len(sw_src.splitlines()) > 1 else "")
+
         async with async_playwright() as p:
             browser = await p.chromium.launch(executable_path=CHROME, headless=True, env=ENV,
                                               args=["--font-render-hinting=none", "--disable-lcd-text"])
             ctx = await browser.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2,
-                                            is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Europe/Paris")
+                                            is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Asia/Seoul")
             page = await ctx.new_page()
             page.on("console", lambda m: report["console"].append({"type": m.type, "text": m.text[:300]}))
             page.on("pageerror", lambda e: report["console"].append({"type": "pageerror", "text": str(e)[:300]}))
 
             await page.goto(BASE, wait_until="load")
-            await page.wait_for_timeout(1200)
+            await page.wait_for_timeout(1400)
 
             nw = await page.evaluate("() => { const i=document.querySelector('.map-img'); return i && i.complete ? i.naturalWidth : 0 }")
             ok("map webp decoded", nw > 0, f"naturalWidth={nw}")
@@ -73,13 +81,38 @@ async def main():
             anim = await page.evaluate("() => getComputedStyle(document.querySelector('.actor--jiho .body')).animationName")
             ok("character animation", anim and anim != "none", str(anim))
 
+            body = await page.evaluate("() => document.body.innerText")
+            ok("기준일 2026.12.09", "2026.12.09" in body, "")
+            ok("내일 2차 진출 안내", "2차 진출" in body, "")
+            ok("매장 318곳 반영", "318곳" in body, "")
+            for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "풀만", "FJ코리아"]:
+                ok(f"비공개 이름 없음: {leak}", leak not in body, "")
+
+            clock = await page.evaluate("() => document.querySelector('#nowTime').textContent")
+            ok("KST 시계 표시", bool(clock and ":" in clock), clock)
+
+            await page.screenshot(path=str(OUT / "local-office.png"), full_page=False)
+
             # 방 탭 → 시트 열기
             await page.click('.room-tag[data-room="work"]')
             await page.wait_for_timeout(500)
             sheet_open = await page.evaluate("() => document.body.classList.contains('locked') && !!document.querySelector('.sheet.show, .sheet.open, .sheet[aria-hidden=\"false\"]')")
             report["sheet_probe"] = await page.evaluate("() => { const s=document.querySelector('#sheet, .sheet'); return s ? s.className : null }")
             ok("room tab opens sheet", sheet_open, json.dumps(report["sheet_probe"]))
-            await page.screenshot(path=str(DEPLOY / "tools/preview/local-sheet.png"))
+            sheet_txt = await page.evaluate("() => document.querySelector('#sheetBody').innerText")
+            ok("sheet has 318·점주 내용", "318" in sheet_txt and "점주" in sheet_txt, sheet_txt[:80].replace("\n", " "))
+            await page.screenshot(path=str(OUT / "local-sheet.png"))
+
+            # 탭 전환
+            for view, label in [("meeting", "대회의실"), ("work", "작업실"), ("status", "현황")]:
+                await page.evaluate("() => document.querySelector('#sheetClose').click()")
+                await page.wait_for_timeout(200)
+                await page.click(f'.tab[data-view="{view}"]')
+                await page.wait_for_timeout(300)
+                vis = await page.evaluate(f"() => getComputedStyle(document.querySelector('#view-{view}')).display")
+                txt = await page.evaluate(f"() => document.querySelector('#view-{view}').innerText.length")
+                ok(f"탭 {label} 열림", vis != "none" and txt > 100, f"display={vis} chars={txt}")
+                await page.screenshot(path=str(OUT / f"local-{view}.png"))
 
             # 매니페스트 링크/아이콘 해석
             hrefs = await page.evaluate("""() => ({
@@ -99,7 +132,7 @@ async def main():
     passed = sum(1 for c in report["checks"] if c["pass"])
     report["summary"] = f"{passed}/{len(report['checks'])} passed"
     print(json.dumps(report, ensure_ascii=False, indent=1))
-    (DEPLOY / "tools/preview/local-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT / "local-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

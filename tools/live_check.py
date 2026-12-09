@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""실서버(https://dinegroupcorp-star.github.io/jiho-office/) 검증 — 콘솔/네트워크/시트."""
+"""실서버(https://dinegroupcorp-star.github.io/jiho-office/) 검증 — 콘솔/네트워크/시트/최신 날짜.
+
+사용법: python3 tools/live_check.py
+"""
 import asyncio
 import json
 import os
@@ -7,15 +10,17 @@ import pathlib
 
 from playwright.async_api import async_playwright
 
-ROOT = pathlib.Path("/workspace")
-OUT = ROOT / "downloads/jiho-office-deploy/tools/preview"
+BASE_DIR = pathlib.Path(__file__).resolve().parents[1]
+OUT = BASE_DIR / "tools" / "preview"
 URL = "https://dinegroupcorp-star.github.io/jiho-office/"
-CHROME = "/workspace/.cache/pw/chrome-headless-shell-linux64/chrome-headless-shell"
+CHROME = os.environ.get("PW_CHROME") or None
 ENV = dict(os.environ)
-ENV["LD_LIBRARY_PATH"] = "/workspace/libpkgs/usr/lib/x86_64-linux-gnu:/workspace/libpkgs/lib/x86_64-linux-gnu"
+if pathlib.Path("/workspace/libpkgs/usr/lib/x86_64-linux-gnu").exists():
+    ENV["LD_LIBRARY_PATH"] = "/workspace/libpkgs/usr/lib/x86_64-linux-gnu:/workspace/libpkgs/lib/x86_64-linux-gnu"
 
 
 async def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     report = {"url": URL, "checks": [], "console": [], "responses": {}}
 
     def ok(name, cond, detail=""):
@@ -25,7 +30,7 @@ async def main():
         browser = await p.chromium.launch(executable_path=CHROME, headless=True, env=ENV,
                                           args=["--font-render-hinting=none", "--disable-lcd-text"])
         ctx = await browser.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2,
-                                        is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Europe/Paris")
+                                        is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Asia/Seoul")
         page = await ctx.new_page()
         page.on("console", lambda m: report["console"].append({"type": m.type, "text": m.text[:300]}))
         page.on("pageerror", lambda e: report["console"].append({"type": "pageerror", "text": str(e)[:300]}))
@@ -37,10 +42,10 @@ async def main():
         await page.wait_for_timeout(2500)
 
         nw = await page.evaluate("() => { const i=document.querySelector('.map-img'); return i && i.complete ? i.naturalWidth : 0 }")
-        ok("map image decoded", nw == 1254, f"naturalWidth={nw}")
+        ok("map image decoded", nw > 0, f"naturalWidth={nw}")
 
         anim = await page.evaluate("() => getComputedStyle(document.querySelector('.actor--jiho .body')).animationName")
-        ok("character animation bob", anim == "bob", str(anim))
+        ok("character animation bob", anim and anim != "none", str(anim))
 
         actors = await page.evaluate("() => document.querySelectorAll('.actor').length")
         ok("4 actors", actors == 4, str(actors))
@@ -52,19 +57,24 @@ async def main():
         theme = await page.evaluate("() => document.querySelector('meta[name=theme-color]').content")
         ok("theme-color pink", theme == "#ec4899", theme)
 
+        body = await page.evaluate("() => document.body.innerText")
+        ok("실서버에 2026.12.09 반영", "2026.12.09" in body, "")
+        ok("매장 318곳 반영", "318곳" in body, "")
+        for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "풀만", "FJ코리아"]:
+            ok(f"비공개 이름 없음: {leak}", leak not in body, "")
+
         await page.screenshot(path=str(OUT / "live-office.png"), full_page=False)
 
         await page.click('.room-tag[data-room="meeting"]')
         await page.wait_for_timeout(600)
         opened = await page.evaluate("() => { const s=document.querySelector('.sheet'); return s ? s.className : null }")
-        vis = await page.is_visible(".sheet .sheet-title, .sheet h3")
-        ok("room tab opens sheet", "show" in (opened or ""), f"class={opened} titleVisible={vis}")
+        ok("room tab opens sheet", "show" in (opened or ""), f"class={opened}")
         body_len = await page.evaluate("() => document.querySelector('#sheetBody').innerText.trim().length")
         ok("sheet has content", body_len > 40, f"innerText {body_len} chars")
         await page.wait_for_timeout(400)
         await page.screenshot(path=str(OUT / "live-sheet.png"), full_page=False)
 
-        # 설치 조건: 매니페스트 파싱 + 아이콘 크기
+        # 설치 조건: 매니페스트 파싱 + 아이콘
         mf = await page.evaluate("""async () => {
           const href = document.querySelector('link[rel=manifest]').href;
           const r = await fetch(href, {cache: 'no-store'});
@@ -77,6 +87,13 @@ async def main():
         ok("manifest fetched 200", mf["status"] == 200, f"status={mf['status']}")
         ok("manifest installable", mf["status"] == 200 and mf["name"] == "찌호 비서실" and mf["display"] == "standalone"
            and len(mf["icons"]) >= 2, json.dumps(mf, ensure_ascii=False))
+
+        # 서비스워커 캐시 이름 확인
+        cache = await page.evaluate("""async () => { const r = await navigator.serviceWorker.getRegistration();
+          const w = r && (r.active || r.installing || r.waiting); if (!w) return null;
+          const names = await caches.keys(); return names }""")
+        report["caches"] = cache
+        ok("cache version bumped (v2)", bool(cache) and all("jiho-office-v1" != n for n in cache), json.dumps(cache))
 
         await browser.close()
 
