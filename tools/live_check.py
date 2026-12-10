@@ -58,8 +58,8 @@ async def main():
         ok("theme-color pink", theme == "#ec4899", theme)
 
         body = await page.evaluate("() => document.body.innerText")
-        ok("실서버에 2026.12.09 반영", "2026.12.09" in body, "")
-        ok("매장 318곳 반영", "318곳" in body, "")
+        ok("실서버에 2026.12.10 반영", "2026.12.10" in body, "")
+        ok("지휘실 한 줄 보고", "등기 완료" in body, "")
         for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "풀만", "FJ코리아"]:
             ok(f"비공개 이름 없음: {leak}", leak not in body, "")
 

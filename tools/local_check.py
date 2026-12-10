@@ -82,9 +82,9 @@ async def main():
             ok("character animation", anim and anim != "none", str(anim))
 
             body = await page.evaluate("() => document.body.innerText")
-            ok("기준일 2026.12.09", "2026.12.09" in body, "")
-            ok("내일 2차 진출 안내", "2차 진출" in body, "")
-            ok("매장 318곳 반영", "318곳" in body, "")
+            ok("기준일 2026.12.10", "2026.12.10" in body, "")
+            ok("오늘 마감 안내", "오늘 마감" in body, "")
+            ok("지휘실 한 줄 보고", "등기 완료" in body, "")
             for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "풀만", "FJ코리아"]:
                 ok(f"비공개 이름 없음: {leak}", leak not in body, "")
 
