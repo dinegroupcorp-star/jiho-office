@@ -82,10 +82,10 @@ async def main():
             ok("character animation", anim and anim != "none", str(anim))
 
             body = await page.evaluate("() => document.body.innerText")
-            ok("기준일 2026.12.10", "2026.12.10" in body, "")
-            ok("오늘 마감 안내", "오늘 마감" in body, "")
-            ok("지휘실 한 줄 보고", "등기 완료" in body, "")
-            for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "풀만", "FJ코리아"]:
+            ok("기준일 2026.12.11", "2026.12.11" in body, "")
+            ok("시연·보도자료 반영", "시연" in body and "보도자료" in body, "")
+            ok("지휘실 한 줄 보고", "주류면허" in body, "")
+            for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "풀만", "FJ코리아", "한가람", "굿앤굿스", "청송", "퍼스트게이트", "스타트업데일리", "김태호", "서도훈", "한예은"]:
                 ok(f"비공개 이름 없음: {leak}", leak not in body, "")
 
             clock = await page.evaluate("() => document.querySelector('#nowTime').textContent")
