@@ -82,11 +82,18 @@ async def main():
             ok("character animation", anim and anim != "none", str(anim))
 
             body = await page.evaluate("() => document.body.innerText")
-            ok("기준일 2026.12.12", "2026.12.12" in body, "")
-            ok("오피스 맵 핵심 반영", "주간 미팅" in body and "블로그" in body, "")
-            ok("지휘실 한 줄 보고", "주간 미팅" in body, "")
-            for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "성주현", "강푸징", "풀만", "FJ코리아", "한가람", "굿앤굿스", "지호", "지영", "이현석", "커몬드링크", "임곡로", "청송", "퍼스트게이트", "스타트업데일리", "김태호", "서도훈", "한예은"]:
+            ok("기준일 2026.12.13", "2026.12.13" in body, "")
+            ok("오피스 맵 핵심 반영", "마감 브리핑" in body and "블로그" in body, "")
+            ok("지휘실 한 줄 보고", "마감 브리핑" in body, "")
+            for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "성주현", "강푸징", "풀만", "FJ코리아", "한가람", "굿앤굿스", "지호", "지영", "이현석", "커몬드링크", "임곡로", "청송", "퍼스트게이트", "스타트업데일리", "김태호", "서도훈", "한예은", "한경TV", "대신유통", "플래티넘", "아트몬스터", "금군양조", "찰스"]:
                 ok(f"비공개 이름 없음: {leak}", leak not in body, "")
+
+            src = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+            for leak in ["한경TV", "성주현", "대신유통", "플래티넘", "아트몬스터", "금군양조", "더 바텐더",
+                         "소노", "남이섬", "풀만", "페어몬트", "세인에프앤비", "메인텔레콤", "커몬드링크",
+                         "퍼스트게이트", "지호", "지영", "이현석", "강푸징", "임곡로", "청송", "김태호",
+                         "서도훈", "한예은", "찰스"]:
+                ok(f"소스에도 비공개 이름 없음: {leak}", leak not in src, "")
 
             clock = await page.evaluate("() => document.querySelector('#nowTime').textContent")
             ok("KST 시계 표시", bool(clock and ":" in clock), clock)
