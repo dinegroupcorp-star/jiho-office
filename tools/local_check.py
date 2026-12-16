@@ -7,6 +7,7 @@ import asyncio
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -55,7 +56,7 @@ async def main():
         ok("manifest icons 2종+", len(man.get("icons", [])) >= 2, str([i["sizes"] for i in man.get("icons", [])]))
 
         sw_src = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
-        ok("sw cache bumped (>v1)", "jiho-office-v1" not in sw_src, sw_src.splitlines()[1] if len(sw_src.splitlines()) > 1 else "")
+        ok("sw cache bumped (>v1)", bool(re.search(r"jiho-office-v(\d+)", sw_src)) and int(re.search(r"jiho-office-v(\d+)", sw_src).group(1)) > 1, sw_src.splitlines()[1] if len(sw_src.splitlines()) > 1 else "")
 
         async with async_playwright() as p:
             browser = await p.chromium.launch(executable_path=CHROME, headless=True, env=ENV,
@@ -82,8 +83,8 @@ async def main():
             ok("character animation", anim and anim != "none", str(anim))
 
             body = await page.evaluate("() => document.body.innerText")
-            ok("기준일 2026.12.13", "2026.12.13" in body, "")
-            ok("오피스 맵 핵심 반영", "마감 브리핑" in body and "블로그" in body, "")
+            ok("기준일 2026.12.16", "2026.12.16" in body, "")
+            ok("오피스 맵 핵심 반영", "마감 브리핑" in body and "디캠프" in body, "")
             ok("지휘실 한 줄 보고", "마감 브리핑" in body, "")
             for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "성주현", "강푸징", "풀만", "FJ코리아", "한가람", "굿앤굿스", "지호", "지영", "이현석", "커몬드링크", "임곡로", "청송", "퍼스트게이트", "스타트업데일리", "김태호", "서도훈", "한예은", "한경TV", "대신유통", "플래티넘", "아트몬스터", "금군양조", "찰스"]:
                 ok(f"비공개 이름 없음: {leak}", leak not in body, "")
