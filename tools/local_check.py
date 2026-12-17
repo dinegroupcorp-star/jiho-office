@@ -83,8 +83,8 @@ async def main():
             ok("character animation", anim and anim != "none", str(anim))
 
             body = await page.evaluate("() => document.body.innerText")
-            ok("기준일 2026.12.16", "2026.12.16" in body, "")
-            ok("오피스 맵 핵심 반영", "마감 브리핑" in body and "디캠프" in body, "")
+            ok("기준일 2026.12.17", "2026.12.17" in body, "")
+            ok("오피스 맵 핵심 반영", "마감 브리핑" in body and "KDB" in body, "")
             ok("지휘실 한 줄 보고", "마감 브리핑" in body, "")
             for leak in ["소노", "남이섬", "페어몬트", "메인텔레콤", "젠니혼", "세인에프앤비", "윤강", "성주현", "강푸징", "풀만", "FJ코리아", "한가람", "굿앤굿스", "지호", "지영", "이현석", "커몬드링크", "임곡로", "청송", "퍼스트게이트", "스타트업데일리", "김태호", "서도훈", "한예은", "한경TV", "대신유통", "플래티넘", "아트몬스터", "금군양조", "찰스"]:
                 ok(f"비공개 이름 없음: {leak}", leak not in body, "")
@@ -108,7 +108,7 @@ async def main():
             report["sheet_probe"] = await page.evaluate("() => { const s=document.querySelector('#sheet, .sheet'); return s ? s.className : null }")
             ok("room tab opens sheet", sheet_open, json.dumps(report["sheet_probe"]))
             sheet_txt = await page.evaluate("() => document.querySelector('#sheetBody').innerText")
-            ok("sheet has 318·점주 내용", "318" in sheet_txt and "점주" in sheet_txt, sheet_txt[:80].replace("\n", " "))
+            ok("sheet has 35편·카카오 내용", "35편" in sheet_txt and "카카오" in sheet_txt, sheet_txt[:80].replace("\n", " "))
             await page.screenshot(path=str(OUT / "local-sheet.png"))
 
             # 탭 전환
