@@ -32,7 +32,7 @@
 
 ## 현황 갱신하기
 
-1. `index.html`의 기준일(`2026.12.22`)·지휘실 브리핑·4개 파트 카드·`ROOMS` 보고·현황 탭을 최신 내용으로 고칩니다.
+1. `index.html`의 기준일(`2026.12.23`)·지휘실 브리핑·4개 파트 카드·`ROOMS` 보고·현황 탭을 최신 내용으로 고칩니다.
 2. `sw.js`의 `CACHE = "jiho-office-vN"` 숫자를 올립니다. (network-first라 온라인이면 최신을 받지만, 껐다 켠 앱이 옛 화면을 물고 있지 않도록 버전을 올려 캐시를 비웁니다.)
 3. `python3 tools/local_check.py` → `git push` → Pages 빌드 뒤 `python3 tools/live_check.py`.
 
