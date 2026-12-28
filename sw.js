@@ -1,6 +1,6 @@
 /* 찌호 비서실 — 오프라인에서도 열리도록 최소 캐시 (network-first, 실패 시 캐시)
-   화면 내용을 고칠 때마다 CACHE 이름의 버전을 올린다. v20: 2026-12-27 밤 마감 반영 */
-const CACHE = "jiho-office-v20";
+   화면 내용을 고칠 때마다 CACHE 이름의 버전을 올린다. v21: 2026-12-28 밤 마감 반영 */
+const CACHE = "jiho-office-v21";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./office-map.webp"];
 
 self.addEventListener("install", (e) => {
